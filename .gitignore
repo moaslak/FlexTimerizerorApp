@@ -1,0 +1,47 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+
+# Visual Studio
+.vs/
+*.user
+*.userprefs
+*.sln.iml
+.vscode/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+.nuget/packages/
+
+# Build artifacts
+*.apk
+*.aab
+*.exe
+*.dll
+*.so
+*.dylib
+
+# IDE and editor files
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Platform-specific
+.vs/
+Properties/launchSettings.json
+
+# Rider
+.idea/
+*.sln.iml
+riderModule.iml
+
+# Local environment variables
+.env
+.env.local

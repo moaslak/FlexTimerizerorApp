@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!-- Java SDK for Android builds -->
+    <JavaSdkDirectory>C:\Program Files\Android\Android Studio\jbr</JavaSdkDirectory>
+    
+    <!-- Android SDK location -->
+    <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == ''">$(LOCALAPPDATA)\Android\Sdk</AndroidSdkDirectory>
+  </PropertyGroup>
+</Project>

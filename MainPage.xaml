@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FlexTimerizeror"
+             x:Class="FlexTimerizeror.MainPage"
+             x:DataType="local:MainPage"
+             Title="Flextid Dashboard">
+
+    <ContentPage.Background>
+        <LinearGradientBrush EndPoint="0,1">
+            <GradientStop Color="#FFF6EC" Offset="0.0" />
+            <GradientStop Color="#F3F7FF" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,24,18,24" Spacing="14">
+            <Border Padding="16" StrokeThickness="0" Background="#123B5D" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Flextid Overview" TextColor="#FFF8F2" FontSize="24" FontAttributes="Bold" />
+                    <Label Text="Angiv mødetid/sluttid for hver dag. Brug indstillinger for startdato." TextColor="#D7E8FF" FontSize="13" />
+                    <Grid ColumnDefinitions="*,*" Margin="0,6,0,0">
+                        <VerticalStackLayout>
+                            <Label Text="Total flex (decimal)" TextColor="#D7E8FF" FontSize="12" />
+                            <Label Text="{Binding TotalFlexDecimalText}" TextColor="White" FontSize="22" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Total flex (timer:min)" TextColor="#D7E8FF" FontSize="12" />
+                            <Label Text="{Binding TotalFlexTimeText}" TextColor="White" FontSize="22" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="12" Background="#F0F4F8" Stroke="#C7D5E9" StrokeShape="RoundRectangle 12">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <Button Grid.Column="0" Text="◀ Forrige" Clicked="OnPreviousWeekClicked" FontSize="13" Padding="12,8" />
+                    <Label Grid.Column="1" Text="{Binding WeekRangeText}" FontSize="16" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" TextColor="#1E3A5F" />
+                    <Button Grid.Column="2" Text="I dag" Clicked="OnTodayClicked" FontSize="13" Padding="12,8" />
+                    <Button Grid.Column="3" Text="Næste ▶" Clicked="OnNextWeekClicked" FontSize="13" Padding="12,8" />
+                </Grid>
+            </Border>
+
+            <HorizontalStackLayout HorizontalOptions="End">
+                <Button Text="⚙ Indstillinger" Clicked="OnSettingsClicked" FontSize="12" Padding="10,6" BackgroundColor="#5A6C7D" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Days}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:DayEntry">
+                        <Border Margin="0,4,0,4" Padding="12" Background="#FFFFFF" Stroke="#D7E3F5" StrokeShape="RoundRectangle 14">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding DayName}" FontSize="18" FontAttributes="Bold" TextColor="#103354" />
+                                    <Label Grid.Column="1" Text="{Binding DailyFlexClockText}" FontSize="16" FontAttributes="Bold" TextColor="#A94400" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto,90,Auto,90,Auto,46,46,Auto,46,46" ColumnSpacing="8" RowDefinitions="Auto,Auto">
+                                    <Label Grid.Row="0" Grid.Column="4" Text="t" FontSize="11" HorizontalTextAlignment="Center" TextColor="#597390" />
+                                    <Label Grid.Row="0" Grid.Column="5" Text="m" FontSize="11" HorizontalTextAlignment="Center" TextColor="#597390" />
+                                    <Label Grid.Row="0" Grid.Column="7" Text="t" FontSize="11" HorizontalTextAlignment="Center" TextColor="#597390" />
+                                    <Label Grid.Row="0" Grid.Column="8" Text="m" FontSize="11" HorizontalTextAlignment="Center" TextColor="#597390" />
+
+                                    <Label Grid.Row="1" Grid.Column="0" Text="Mødt" FontSize="12" VerticalTextAlignment="Center" TextColor="#344A62" />
+                                    <Entry Grid.Row="1" Grid.Column="1" Text="{Binding StartTime}" Placeholder="08:00" MaxLength="5" HorizontalTextAlignment="Center" />
+
+                                    <Label Grid.Row="1" Grid.Column="2" Text="Slut" FontSize="12" VerticalTextAlignment="Center" TextColor="#344A62" />
+                                    <Entry Grid.Row="1" Grid.Column="3" Text="{Binding EndTime}" Placeholder="16:00" MaxLength="5" HorizontalTextAlignment="Center" />
+
+                                    <Label Grid.Row="1" Grid.Column="4" Text="Pause" FontSize="12" VerticalTextAlignment="Center" TextColor="#344A62" />
+                                    <Entry Grid.Row="1" Grid.Column="5" Text="{Binding BreakHours}" Keyboard="Numeric" MaxLength="2" HorizontalTextAlignment="Center" />
+                                    <Entry Grid.Row="1" Grid.Column="6" Text="{Binding BreakMinutes}" Keyboard="Numeric" MaxLength="2" HorizontalTextAlignment="Center" />
+
+                                    <Label Grid.Row="1" Grid.Column="7" Text="Norm" FontSize="12" VerticalTextAlignment="Center" TextColor="#344A62" />
+                                    <Entry Grid.Row="1" Grid.Column="8" Text="{Binding NormHours}" Keyboard="Numeric" MaxLength="2" HorizontalTextAlignment="Center" />
+                                    <Entry Grid.Row="1" Grid.Column="9" Text="{Binding NormMinutes}" Keyboard="Numeric" MaxLength="2" HorizontalTextAlignment="Center" />
+                                </Grid>
+
+                                <Label FontSize="12" TextColor="#687E96">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Daglig flex: " />
+                                            <Span Text="{Binding DailyFlexDecimalText}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
